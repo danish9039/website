@@ -44,6 +44,22 @@ $ npm run build
 $ npm run check-links
 ```
 
+
+## Deploy to GitHub Pages
+
+This repo can deploy the portfolio to GitHub Pages using the workflow at
+`.github/workflows/deploy-github-pages.yaml`.
+
+1. Push your changes to the `main` branch in your GitHub repository.
+2. In your repository settings, set **Pages** to use **GitHub Actions** as the
+   source.
+3. The workflow deploys automatically on pushes to `main` (or manually via
+   **Actions → Deploy portfolio to GitHub Pages → Run workflow**).
+
+Your live site URL will be:
+- `https://<your-github-username>.github.io/<repository-name>/` for project pages
+- `https://<your-github-username>.github.io/` if you use a user/organization pages repo
+
 ## Contributing
 
 We welcome issues and PRs! For details, see [Contributing][].
