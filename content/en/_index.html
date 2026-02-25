@@ -1,47 +1,175 @@
 ---
-# TODO(chalin): drop the `title` field once Hugo is fixed to use the site title
-title: etcd
-features:
-  - title: Simple interface
-    description: Read and write values using standard HTTP tools, such as curl
-    icon: interface.svg
-  - title: Key-value storage
-    description: Store data in hierarchically organized directories, as in a standard filesystem
-    icon: kv.svg
-  - title: Watch for changes
-    description: Watch specific keys or directories for changes and react to changes in values
-    icon: watch.svg
+title: DevOps Engineer Portfolio
 ---
 
-{{< blocks/cover image_anchor="top" height="min" color="primary" >}}
-<img src="etcd-horizontal-white.png" class="site-logo" />
-<h2 class="mt-4">
-  A distributed, reliable key-value store for the most critical data of a distributed system
-</h2>
-<div class="mt-5 mx-auto">
-	<a class="btn btn-lg btn-secondary mr-3 mb-4" href="/docs/{{< param latest_stable_version >}}/">
-		Learn more
-	</a>
-	<a class="btn btn-lg btn-primary mr-3 mb-4" href="/docs/{{< param latest_stable_version >}}/quickstart">
-		Quickstart<i class="fas fa-arrow-alt-circle-right ml-2"></i>
-	</a>
-</div>
-{{< /blocks/cover >}}
+<style>
+  :root {
+    --bg: #0b1020;
+    --card: #121a31;
+    --text: #e6eeff;
+    --muted: #9fb0d9;
+    --accent: #66e3ff;
+    --accent-2: #8b7bff;
+  }
 
-{{% blocks/lead color="white" %}}
-  <h1>What is etcd?</h1>
-  <p>
-    <b>etcd</b> is a strongly consistent, distributed key-value store that
-    provides a reliable way to store data that needs to be accessed by a
-    distributed system or cluster of machines. It gracefully handles leader
-    elections during network partitions and can tolerate machine failure, even
-    in the leader node.
-    <a href="/docs/{{< param latest_stable_version >}}/">Learn more<i class="fas fa-arrow-alt-circle-right ml-2"></i></a>
-  </p>
-{{% /blocks/lead %}}
+  body {
+    background: radial-gradient(circle at 10% 10%, #1f2a50 0%, var(--bg) 45%);
+    color: var(--text);
+  }
 
-<div class="container">
-  {{< home/features >}}
-  {{< home/used-by >}}
-  {{< home/cncf >}}
+  .portfolio {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 3.5rem 1.25rem 4rem;
+  }
+
+  .hero {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .hero p,
+  .card p {
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.25rem;
+  }
+
+  .btn-cta {
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0.75rem 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+  }
+
+  .btn-cta.primary {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: #081024;
+  }
+
+  .btn-cta.ghost {
+    border-color: #2c3b63;
+    color: var(--text);
+  }
+
+  .btn-cta:hover {
+    transform: translateY(-2px);
+  }
+
+  .spline-wrap {
+    background: linear-gradient(180deg, #131c35, #0c1328);
+    border: 1px solid #2b3558;
+    border-radius: 20px;
+    min-height: 420px;
+    overflow: hidden;
+  }
+
+  spline-viewer {
+    width: 100%;
+    height: 420px;
+  }
+
+  .section-title {
+    margin: 3rem 0 1rem;
+    font-size: 1.6rem;
+  }
+
+  .grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid #223057;
+    border-radius: 16px;
+    padding: 1rem;
+  }
+
+  .kpi {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .footer-note {
+    margin-top: 2rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+</style>
+
+<div class="portfolio">
+  <section class="hero">
+    <div>
+      <p style="text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); font-weight: 700;">DevOps Engineer</p>
+      <h1>Building resilient cloud platforms with automation first.</h1>
+      <p>
+        I design and operate secure, observable, and scalable systems across Kubernetes,
+        cloud infrastructure, and CI/CD pipelines. This portfolio highlights delivery,
+        reliability, and speed through modern DevOps practices.
+      </p>
+      <div class="cta-row">
+        <a class="btn-cta primary" href="#projects">View Projects</a>
+        <a class="btn-cta ghost" href="#contact">Contact Me</a>
+      </div>
+    </div>
+
+    <div class="spline-wrap">
+      <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.59/build/spline-viewer.js"></script>
+      <spline-viewer url="https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode"></spline-viewer>
+    </div>
+  </section>
+
+  <h2 class="section-title">Core Strengths</h2>
+  <section class="grid">
+    <article class="card">
+      <h3>Cloud Architecture</h3>
+      <p>AWS/GCP design, IaC with Terraform, and zero-downtime rollout patterns.</p>
+    </article>
+    <article class="card">
+      <h3>Platform Engineering</h3>
+      <p>Kubernetes platform enablement, GitOps, and golden path developer workflows.</p>
+    </article>
+    <article class="card">
+      <h3>Observability & SRE</h3>
+      <p>SLI/SLO-driven operations with Prometheus, Grafana, and actionable alerts.</p>
+    </article>
+    <article class="card">
+      <h3>Secure Delivery</h3>
+      <p>Supply-chain hardening, policy as code, and fully automated CI/CD controls.</p>
+    </article>
+  </section>
+
+  <h2 id="projects" class="section-title">Impact Highlights</h2>
+  <section class="grid">
+    <article class="card"><div class="kpi">99.95%</div><p>Service uptime across multi-region workloads.</p></article>
+    <article class="card"><div class="kpi">70%</div><p>Faster deployment cycle time with GitOps automation.</p></article>
+    <article class="card"><div class="kpi">50%</div><p>Reduced cloud spend via right-sizing and autoscaling.</p></article>
+    <article class="card"><div class="kpi">24/7</div><p>Production observability with proactive incident response.</p></article>
+  </section>
+
+  <h2 id="contact" class="section-title">Contact</h2>
+  <section class="card">
+    <p>Email: you@example.com · LinkedIn: linkedin.com/in/yourname · GitHub: github.com/yourname</p>
+  </section>
+
+  <p class="footer-note">Tip: Replace sample contact links and KPI values with your personal details before publishing.</p>
 </div>
